@@ -101,6 +101,8 @@ test("PC/H5 两项目文字图片、后台筛选与处理、附件保护", async
   await page.getByLabel("密码", { exact: true }).fill("Synthetic12345");
   await page.getByRole("button", { name: /登\s*录/ }).click();
   await expect(page.getByRole("button", { name: '希望增加搜索入口 <img src=x onerror="alert(1)">' })).toBeVisible();
+  const statusFilters = page.getByRole("group", { name: "筛选状态" });
+  await expect(statusFilters.getByRole("button", { name: "待处理", pressed: true })).toBeVisible();
   await expect(page.locator('img[src="x"]')).toHaveCount(0);
   await page.getByLabel("筛选项目").click();
   await page.getByText("风铃验收", { exact: true }).last().click();
@@ -108,6 +110,8 @@ test("PC/H5 两项目文字图片、后台筛选与处理、附件保护", async
   await page.locator(".feedback-status").getByText("已解决", { exact: true }).click();
   await page.getByLabel("内部处理备注").fill("已经调整，待下个版本发布");
   await page.getByRole("button", { name: "保存处理记录" }).click();
+  await expect(page.getByText("当前筛选下没有反馈")).toBeVisible();
+  await statusFilters.getByRole("button", { name: /^全\s*部$/ }).click();
   await expect(page.locator(".feedback-card .status-tag").getByText("已解决", { exact: true })).toBeVisible();
   await page.screenshot({ path: ".tmp/playwright/screenshots/admin-inbox.png" });
   const saved = await request.get(`/api/admin/feedback/${list.items[0].id}`);

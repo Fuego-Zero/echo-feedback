@@ -26,6 +26,8 @@ test("列表分页、条数切换、末页回退及跨页项目筛选", async ({
     )
   );
   await page.goto("/");
+  const statusFilters = page.getByRole("group", { name: "筛选状态" });
+  await statusFilters.getByRole("button", { name: /^全\s*部$/ }).click();
   await page.getByLabel("筛选项目").click();
   await page.getByLabel("筛选项目").fill(project.name);
   await page.locator(".ant-select-dropdown").getByText(project.name, { exact: true }).click();
@@ -36,7 +38,7 @@ test("列表分页、条数切换、末页回退及跨页项目筛选", async ({
   await expect(page.locator(".feedback-card")).toHaveCount(5);
   await page.locator('.ant-pagination-item[title="2"]').click();
   await expect(page.locator(".feedback-card")).toHaveCount(1);
-  await page.getByRole("group", { name: "筛选状态" }).getByRole("button", { name: "待处理", exact: true }).click();
+  await statusFilters.getByRole("button", { name: "待处理", exact: true }).click();
   await expect(page.getByRole("navigation", { name: "列表分页" })).toContainText("第 1 / 2 页");
   await page.locator('.ant-pagination-item[title="2"]').click();
   await expect(page.locator(".feedback-card")).toHaveCount(1);
