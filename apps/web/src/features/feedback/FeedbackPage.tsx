@@ -1,4 +1,4 @@
-import { type Feedback, type Page, type Project, statuses } from "@echo-feedback/contracts";
+import { type Feedback, type FeedbackStatus, type Page, type Project, statuses } from "@echo-feedback/contracts";
 import { Alert, Button, Drawer, Empty, Select, Spin, Tag } from "antd";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -14,7 +14,7 @@ export default function FeedbackPage() {
   const [projects, setProjects] = useState<Pick<Project, "id" | "name">[]>([]);
   const [projectError, setProjectError] = useState("");
   const [projectId, setProjectId] = useState<string>();
-  const [status, setStatus] = useState<string>();
+  const [status, setStatus] = useState<FeedbackStatus | undefined>("pending");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [result, setResult] = useState<Page<Feedback>>({ items: [], total: 0, page: 1, pageSize: 20 });
